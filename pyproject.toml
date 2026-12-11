@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpqchat"
+version = "2.0.0"
+description = "Hybrid post-quantum (X25519 + ML-KEM-768, ML-DSA-65 auth) encrypted chat demo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "cryptography>=44,<52",
+  "liboqs-python>=0.14,<0.17",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+hpqchat-server = "hpqchat.server:main"
+hpqchat-client = "hpqchat.client:main"
+
+[tool.setuptools]
+packages = ["hpqchat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["legacy"]  # original v1 code, intentionally left untouched
+
+[tool.ruff.lint.per-file-ignores]
+"bench/*" = ["E501", "B023"]
+"attacks/*" = ["E501"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E701", "E702"]

@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import oqs
 
 HOST = "127.0.0.1"
-PORT = 65432
+PORT = int(os.environ.get("HPQ_PORT", 65432))
 
 # ---------- helpers ----------
 def send_bytes(sock, b: bytes):

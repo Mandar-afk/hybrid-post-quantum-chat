@@ -1,0 +1,6 @@
+# Tested on Python 3.13 with liboqs 0.16.0 (built automatically by liboqs-python on first import)
+cffi==2.1.1
+cryptography==51.0.1
+liboqs-python==0.16.0.2
+pycparser==3.12
+pytest==9.2.0
