@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build tools for liboqs
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake ninja-build libssl-dev git
+      - name: Cache liboqs (built by liboqs-python on first import)
+        uses: actions/cache@v4
+        with:
+          path: ~/_oqs
+          key: liboqs-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
